@@ -40,3 +40,28 @@ The `radiant.evaluation` module accepts the typed records in
 These helpers measure agreement with the pair annotations. They do not
 validate whether the paraphrases are truly equivalent or whether the
 counterfactual manipulation isolates the intended diagnostic cue.
+
+
+## Evidence-span agreement
+
+The `radiant.evidence_metrics.evidence_span_metrics` function reports exact,
+label-linked quotation agreement between model predictions and independently
+annotated reference evidence.
+
+- A match requires both the exact span text and the associated diagnosis label.
+- Precision, recall, and F1 are micro-aggregated over unique
+  (attempt, label, span) triples.
+- Exact-match rate reports the fraction of attempts whose complete predicted
+  evidence set equals the reference evidence set.
+- Every attempt must have reference evidence spans; unannotated attempts are
+  rejected rather than silently counted as perfect empty-set matches.
+- Predictions with legacy unlabelled evidence spans are scored only for
+  single-label diagnoses. Multi-label predictions require label-linked
+  evidence records for attribution.
+- All predicted spans must first pass exact-substring traceability validation.
+
+This is a quotation-agreement metric, not a semantic entailment or evidence-
+sufficiency metric. Two annotators may select different but equally valid
+evidence. The metric therefore requires a pre-specified annotation manual,
+independent reference annotations, and adjudication. Report it separately
+from diagnosis accuracy and explanation quality.

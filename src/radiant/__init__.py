@@ -5,6 +5,7 @@ from radiant.evaluation import (
     paraphrase_pair_invariance,
     validate_diagnosis_evidence,
 )
+from radiant.evidence_metrics import evidence_span_metrics
 from radiant.metrics import (
     accuracy,
     confusion_matrix,
@@ -41,6 +42,7 @@ __all__ = [
     "counterfactual_pair_response_rate",
     "counterfactual_response_rate",
     "coverage",
+    "evidence_span_metrics",
     "macro_f1",
     "multilabel_exact_match",
     "multilabel_per_class_metrics",
