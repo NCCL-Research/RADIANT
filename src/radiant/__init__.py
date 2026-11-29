@@ -1,11 +1,11 @@
 """RADIANT research framework public API."""
 
-from radiant.evidence_metrics import evidence_span_metrics
 from radiant.evaluation import (
     counterfactual_pair_response_rate,
     paraphrase_pair_invariance,
     validate_diagnosis_evidence,
 )
+from radiant.evidence_metrics import evidence_span_metrics
 from radiant.metrics import (
     accuracy,
     confusion_matrix,
