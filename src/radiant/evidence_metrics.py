@@ -73,9 +73,14 @@ def evidence_span_metrics(
     for attempt in attempts:
         diagnosis = diagnosis_by_id[attempt.attempt_id]
         validate_diagnosis_evidence(attempt, diagnosis)
+        reference_pairs = _reference_evidence(attempt)
+        if not reference_pairs:
+            raise ValueError(
+                f"attempt {attempt.attempt_id!r} has no reference evidence spans"
+            )
         true_pairs.update(
             (attempt.attempt_id, label, span)
-            for label, span in _reference_evidence(attempt)
+            for label, span in reference_pairs
         )
         predicted_pairs.update(
             (attempt.attempt_id, label, span)
