@@ -11,16 +11,16 @@ not yet produced model-evaluation results.
 - [x] Add strict JSONL dataset loading and export.
 - [ ] Add schema validation tests to continuous integration.
 - [ ] Document a versioned benchmark manifest and provenance fields.
-- [ ] Create a small researcher-authored pilot casebook after the label
-  taxonomy and annotation rules have been specified.
+- [x] Create a small researcher-authored synthetic pilot casebook draft and
+  an annotation-protocol draft; independent review and adjudication remain open.
 
 ## Milestone 2 — research protocol
 
 - [ ] Review relevant mathematics-education and intelligent-tutoring
   literature to define the scope and candidate reasoning categories.
-- [ ] Write operational label definitions with positive, negative, boundary,
-  ambiguous, and insufficient-evidence examples.
-- [ ] Define independent annotation and adjudication procedures.
+- [ ] Review and revise the provisional pilot labels with a literature-grounded taxonomy; add positive, negative, boundary, ambiguous, and insufficient-evidence examples.
+- [x] Draft independent annotation and adjudication procedures.
+- [ ] Obtain independent annotations and adjudicate disagreements.
 - [ ] Freeze the held-out split and prevent paired variants from crossing splits.
 - [ ] Specify primary outcomes, uncertainty estimates, and exclusions before
   confirmatory evaluation.
