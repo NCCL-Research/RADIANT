@@ -116,16 +116,26 @@ def test_evidence_metrics_rejects_untraceable_predicted_span() -> None:
         evidence_span_metrics([attempt], [diagnosis])
 
 
-def test_evidence_metrics_supports_abstention_on_unlabelled_reference() -> None:
-    attempt = StudentAttempt("task-1", "attempt-1", "Prompt", "answer", "work")
+def test_evidence_metrics_counts_abstention_as_missing_reference_evidence() -> None:
+    attempt = StudentAttempt(
+        "task-1",
+        "attempt-1",
+        "Prompt",
+        "answer",
+        "work contains the reasoning",
+        reference_diagnoses=(
+            ReferenceDiagnosis("valid_reasoning", ("the reasoning",)),
+        ),
+    )
     diagnosis = Diagnosis("attempt-1", None, None, abstained=True)
 
     result = evidence_span_metrics([attempt], [diagnosis])
 
     assert result["true_positive"] == 0
     assert result["false_positive"] == 0
-    assert result["false_negative"] == 0
-    assert result["exact_match_rate"] == 1.0
+    assert result["false_negative"] == 1
+    assert result["recall"] == 0.0
+    assert result["exact_match_rate"] == 0.0
 
 
 
