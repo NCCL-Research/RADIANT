@@ -65,7 +65,7 @@ The JSONL validator checks record shape, required fields, unknown fields, and du
 
 The benchmark casebook, finalized reasoning taxonomy, model adapter, and real model evaluation are not yet complete. No diagnostic performance results are claimed.
 
-See [the implementation roadmap](docs/IMPLEMENTATION_ROADMAP.md) for planned milestones and research-integrity gates.
+The initial synthetic casebook and annotation instructions are drafts only: [pilot casebook](data/pilot_casebook_author_draft.jsonl) and [annotation protocol](docs/ANNOTATION_PROTOCOL.md). They have not been independently reviewed or annotated. See [the implementation roadmap](docs/IMPLEMENTATION_ROADMAP.md) for planned milestones and research-integrity gates.
 
 ## Research integrity and data protection
 
