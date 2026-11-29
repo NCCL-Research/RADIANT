@@ -126,3 +126,12 @@ def test_evidence_metrics_supports_abstention_on_unlabelled_reference() -> None:
     assert result["false_positive"] == 0
     assert result["false_negative"] == 0
     assert result["exact_match_rate"] == 1.0
+
+
+
+def test_evidence_metrics_requires_reference_spans_for_every_attempt() -> None:
+    attempt = StudentAttempt("task-1", "attempt-1", "Prompt", "answer", "work")
+    diagnosis = Diagnosis("attempt-1", None, None, abstained=True)
+
+    with pytest.raises(ValueError, match="has no reference evidence spans"):
+        evidence_span_metrics([attempt], [diagnosis])
