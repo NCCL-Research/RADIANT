@@ -1,5 +1,6 @@
 """RADIANT research framework public API."""
 
+from radiant.casebook_validation import validate_contrast_groups
 from radiant.evaluation import (
     counterfactual_pair_response_rate,
     paraphrase_pair_invariance,
@@ -50,6 +51,7 @@ __all__ = [
     "paraphrase_pair_invariance",
     "per_class_metrics",
     "selective_accuracy",
+    "validate_contrast_groups",
     "validate_diagnosis_evidence",
     "validate_split_assignments",
 ]
