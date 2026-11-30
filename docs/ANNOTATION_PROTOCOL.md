@@ -46,10 +46,12 @@ For each attempt, record:
 - `labels`: zero or more provisional taxonomy labels
 - `label_evidence`: exact evidence spans keyed to each label
 - `rationale`: concise explanation tied to the operational definition
-- `confidence`: optional ordinal confidence with anchors specified before annotation
+- Confidence is not collected in this pilot; add it only after ordinal anchors are specified in advance.
 - `notes`: ambiguity or rule questions
 
 For `insufficient_evidence`, `ambiguous`, and `out_of_scope`, leave misconception labels empty. Do not treat insufficient evidence as a student misconception.
+
+First-pass annotations are stored as separate records keyed by (annotator_id, attempt_id) using the `Annotation` record and annotation JSONL helpers. Preserve each annotator's original record; do not overwrite it with a consensus or adjudicated label. The software checks label-to-evidence completeness for classifiable annotations and exact quotation traceability against the source attempt. It does not judge whether the quoted evidence semantically supports the label.
 
 ## Independent review and adjudication
 

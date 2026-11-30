@@ -9,7 +9,9 @@ not yet produced model-evaluation results.
 - [x] Define typed attempt and diagnosis records.
 - [x] Define baseline classification and pair-aware metrics.
 - [x] Add strict JSONL dataset loading and export.
-- [ ] Add schema validation tests to continuous integration.
+- [x] Add schema validation tests to continuous integration.
+- [x] Add structural validation for declared paired-case groups; this checks pair shape, not scientific manipulation validity.
+- [x] Add a separate first-pass annotation record and JSONL format that preserves annotator-level records; semantic support and adjudication remain human-review tasks.
 - [ ] Document a versioned benchmark manifest and provenance fields.
 - [x] Create a small researcher-authored synthetic pilot casebook draft and
   an annotation-protocol draft; independent review and adjudication remain open.
