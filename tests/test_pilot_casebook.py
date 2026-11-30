@@ -1,7 +1,7 @@
 from pathlib import Path
 
-import radiant.datasets
 import radiant.casebook_validation
+import radiant.datasets
 
 CASEBOOK = (
     Path(__file__).resolve().parents[1]
