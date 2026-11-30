@@ -27,6 +27,8 @@ The final taxonomy, hypotheses, sampling plan, annotation rubric, and confirmato
 src/radiant/
   schema.py       Typed records for attempts, diagnoses, and paired conditions
   datasets.py     Strict JSONL loading and export for benchmark attempts
+  casebook_validation.py
+                  Structural checks for controlled casebook contrast groups
   metrics.py      Dependency-free metrics, including confusion matrices
   evaluation.py   Pair-aware metrics operating on typed diagnosis records
 tests/
@@ -35,14 +37,13 @@ tests/
   test_metrics.py
   test_evaluation.py
   test_datasets.py
+  test_casebook_validation.py
+  test_pilot_casebook.py
 docs/
   DATA_AND_LABEL_SCHEMA.md
   METRIC_DEFINITIONS.md
-  EXPERIMENT_LOG_TEMPLATE.md
-  RESEARCH_PROTOCOL_TEMPLATE.md
-  EXPERIMENT_DESIGN_DRAFT.md
+  ANNOTATION_PROTOCOL.md
   IMPLEMENTATION_ROADMAP.md
-  NOGGIMIGO_CAPABILITY_AUDIT.md
 ```
 
 ## Setup
@@ -61,11 +62,11 @@ GitHub Actions runs the test and lint commands on pushes and pull requests.
 
 The repository contains typed research records, baseline metrics, pair-aware evaluation helpers, and JSONL dataset I/O with structural validation.
 
-The JSONL validator checks record shape, required fields, unknown fields, and duplicate attempt identifiers. It does **not** establish that a reference label is scientifically correct or that a paired manipulation is valid.
+The JSONL validator checks record shape, required fields, unknown fields, and duplicate attempt identifiers. The casebook contrast validator additionally checks that each declared pair has the expected group size, shared task ID, identical prompt and final answer, and distinct intermediate work. These checks establish structural consistency only; they do **not** establish that a contrast isolates the intended reasoning feature or that a reference label is scientifically correct.
 
-The benchmark casebook, finalized reasoning taxonomy, model adapter, and real model evaluation are not yet complete. No diagnostic performance results are claimed.
+The eight-record synthetic pilot casebook passes the structural pair checks and remains unannotated. It is researcher-authored material, not student data, an independently validated benchmark, or evidence of model performance. See [pilot casebook](data/pilot_casebook_author_draft.jsonl), [annotation protocol](docs/ANNOTATION_PROTOCOL.md), and [implementation roadmap](docs/IMPLEMENTATION_ROADMAP.md).
 
-The initial synthetic casebook and annotation instructions are drafts only: [pilot casebook](data/pilot_casebook_author_draft.jsonl) and [annotation protocol](docs/ANNOTATION_PROTOCOL.md). They have not been independently reviewed or annotated. See [the implementation roadmap](docs/IMPLEMENTATION_ROADMAP.md) for planned milestones and research-integrity gates.
+The finalized reasoning taxonomy, independent annotations, model adapter, and real model evaluation are not yet complete. No diagnostic performance results are claimed.
 
 ## Research integrity and data protection
 
