@@ -17,11 +17,18 @@ DATASET = ROOT / "data" / "pilot_casebook_author_draft.jsonl"
 TARGETS = ROOT / "data" / "rc01_author_provisional_targets.jsonl"
 
 
-def test_rc01_preflight_covers_all_eight_cases_and_four_pairs() -> None:
+def test_rc01_preflight_covers_all_eight_cases_and_pair_types() -> None:
     attempts, targets = validate_rc01_dataset(DATASET, TARGETS)
     assert len(attempts) == 8
     assert len(targets) == 8
-    assert len({item["pair_id"] for item in targets}) == 4
+    by_pair = {item["pair_id"]: item["pair_type"] for item in targets}
+    assert len(by_pair) == 4
+    assert sum(value == "counterfactual" for value in by_pair.values()) == 3
+    assert sum(value == "paraphrase" for value in by_pair.values()) == 1
+    fraction_labels = {
+        item["provisional_label"] for item in targets if item["pair_id"] == "FR-EQ-01"
+    }
+    assert fraction_labels == {"reasoning_valid"}
 
 
 def test_prompt_does_not_leak_case_specific_target_or_pair_metadata() -> None:
@@ -98,7 +105,7 @@ def test_abstention_requires_null_label_and_empty_evidence() -> None:
     assert diagnosis.label is None
 
 
-def test_strict_pair_score_does_not_reward_arbitrary_label_changes() -> None:
+def test_arbitrary_changes_do_not_count_as_counterfactual_success() -> None:
     attempts, targets = validate_rc01_dataset(DATASET, TARGETS)
     predictions = {}
     for attempt in attempts:
@@ -114,9 +121,11 @@ def test_strict_pair_score_does_not_reward_arbitrary_label_changes() -> None:
     metrics = score_predictions(attempts, targets, predictions)
     assert metrics["counterfactual_label_change_rate"] == 0.0
     assert metrics["strict_counterfactual_pair_success"] == 0.0
+    assert metrics["paraphrase_invariance"] == 1.0
+    assert metrics["strict_paraphrase_pair_success"] == 1.0
 
 
-def test_strict_pair_score_requires_both_provisional_targets() -> None:
+def test_pair_metrics_require_both_provisional_targets() -> None:
     attempts, targets = validate_rc01_dataset(DATASET, TARGETS)
     by_target = {item["attempt_id"]: item for item in targets}
     predictions = {}
@@ -141,9 +150,12 @@ def test_strict_pair_score_requires_both_provisional_targets() -> None:
         predictions[attempt.attempt_id] = {"diagnosis": diagnosis}
     metrics = score_predictions(attempts, targets, predictions)
     assert metrics["strict_counterfactual_pair_success"] == 1.0
+    assert metrics["strict_paraphrase_pair_success"] == 1.0
     assert metrics["provisional_label_accuracy"] == 1.0
     assert metrics["appropriate_abstention"]["rate"] == 1.0
     assert metrics["inappropriate_abstention"]["rate"] == 0.0
+    assert metrics["counterfactual_pairs_expected"] == 3
+    assert metrics["paraphrase_pairs_expected"] == 1
 
 
 def test_metrics_report_missing_predictions_instead_of_silently_counting_them() -> None:
@@ -154,13 +166,14 @@ def test_metrics_report_missing_predictions_instead_of_silently_counting_them() 
     assert metrics["unparsed_or_failed"] == 8
     assert metrics["provisional_label_accuracy"] is None
     assert metrics["strict_counterfactual_pair_success"] is None
+    assert metrics["paraphrase_invariance"] is None
 
 
 def test_target_loader_rejects_duplicate_attempt_ids(tmp_path) -> None:
     path = tmp_path / "targets.jsonl"
     row = {
         "attempt_id": "a", "provisional_label": "reasoning_valid",
-        "expected_abstention": False, "pair_id": "p",
+        "expected_abstention": False, "pair_id": "p", "pair_type": "counterfactual",
     }
     path.write_text(json.dumps(row) + "\n" + json.dumps(row) + "\n", encoding="utf-8")
     with pytest.raises(ValueError, match="duplicate target"):
