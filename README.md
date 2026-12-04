@@ -33,6 +33,9 @@ src/radiant/
   metrics.py      Dependency-free metrics, including confusion matrices
   evaluation.py   Pair-aware metrics operating on typed diagnosis records
   rc01.py         RC01 preflight, structured Ollama adapter, and paired scoring
+data/
+  pilot_casebook_author_draft.jsonl
+  rc01_author_provisional_targets.jsonl
 tests/
   test_package.py
   test_schema.py
@@ -48,6 +51,7 @@ docs/
   ANNOTATION_PROTOCOL.md
   IMPLEMENTATION_ROADMAP.md
   RC01_PROTOCOL.md
+  RC01_REPORT.md
 ```
 
 ## Setup
