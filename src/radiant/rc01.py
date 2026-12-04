@@ -157,11 +157,11 @@ def parse_prediction(raw_content: str, attempt: StudentAttempt) -> tuple[Diagnos
         raise ValueError(f"unsupported diagnosis_label: {label!r}")
     confidence = payload["confidence"]
     if isinstance(confidence, bool) or not isinstance(confidence, (int, float)):
-        raise ValueError("confidence must be a number")
+        raise TypeError("confidence must be a number")
     if not math.isfinite(confidence) or not 0 <= confidence <= 1:
         raise ValueError("confidence must be finite and between 0 and 1")
     if not isinstance(payload["abstained"], bool):
-        raise ValueError("abstained must be a boolean")
+        raise TypeError("abstained must be a boolean")
     spans = payload["evidence_spans"]
     if not isinstance(spans, list) or any(not isinstance(span, str) or not span for span in spans):
         raise ValueError("evidence_spans must be an array of non-empty strings")
