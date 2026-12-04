@@ -48,7 +48,9 @@ def load_targets(path: str | Path) -> list[dict[str, Any]]:
                 raise ValueError(f"{path}:{line_no}: attempt_id must be non-empty")
             if attempt_id in seen:
                 raise ValueError(f"{path}:{line_no}: duplicate target for {attempt_id!r}")
-            if label is not None and label not in PILOT_LABELS:
+            if label is not None and (
+                not isinstance(label, str) or label not in PILOT_LABELS
+            ):
                 raise ValueError(f"{path}:{line_no}: unsupported provisional label {label!r}")
             if not isinstance(abstain, bool) or (abstain != (label is None)):
                 raise ValueError(f"{path}:{line_no}: abstention and provisional label disagree")
