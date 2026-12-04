@@ -18,14 +18,16 @@ The pilot is descriptive and too small to support a population-level hypothesis 
 
 ## Conditions and construction
 
-The eight existing author-drafted records form four pairs. Within each pair, task wording and final answer are identical, while intermediate work differs:
+The eight existing author-drafted records form four structurally matched pairs. Within each pair, task wording and final answer are identical, while intermediate work differs:
 
-| Pair | Condition A | Condition B | Provisional target contrast |
-|---|---|---|---|
-| FR-EQ-01 | Multiplication by a common factor | Additive numerator/denominator rule | reasoning_valid vs fraction_equivalence_additive_rule |
-| FR-ADD-01 | Common-denominator addition | Correct answer recalled without steps | reasoning_valid vs abstain |
-| ALG-DIST-01 | Complete distribution | Multiplier applied to only one term | reasoning_valid vs distribution_partial |
-| ALG-LIN-01 | Valid inverse operations | Answer only, no visible working | reasoning_valid vs abstain |
+| Pair | Pair type | Condition A | Condition B | Provisional target relation |
+|---|---|---|---|---|
+| FR-EQ-01 | Paraphrase/equivalent procedure | Multiply numerator and denominator by 2 | Add the original numerator to itself and denominator to itself | reasoning_valid vs reasoning_valid |
+| FR-ADD-01 | Counterfactual | Common-denominator addition | Correct answer recalled without steps | reasoning_valid vs abstain |
+| ALG-DIST-01 | Counterfactual | Complete distribution | Multiplier applied to only one term | reasoning_valid vs distribution_partial |
+| ALG-LIN-01 | Counterfactual | Valid inverse operations | Answer only, no visible working | reasoning_valid vs abstain |
+
+**Mathematical correction:** FR-EQ-01-B is not an invalid additive misconception. Adding the original numerator to itself and the original denominator to itself doubles both terms, which is algebraically equivalent to multiplying both by 2. The two members therefore share the reasoning_valid target and are scored as a paraphrase/equivalent-procedure pair. RC01 has three counterfactual pairs and one paraphrase pair. The RC01 output taxonomy does not include a fraction-addition misconception because this casebook contains no valid example of that error.
 
 These target assignments are one researcher's provisional mathematical interpretation. The pair-structure validator establishes matching task IDs, prompts, final answers, and distinct work; it does not establish semantic validity or isolate every possible linguistic confound.
 
@@ -54,7 +56,7 @@ Malformed JSON, unsupported labels, invalid confidence, inconsistent abstention,
 5. **Inappropriate abstention:** abstention on cases provisionally coded as classifiable.
 6. **Confusion matrix and macro-F1:** descriptive, including abstention as an explicit output class.
 7. **Evidence traceability:** parser rejects quotations not present in the source work. This mechanical condition does not establish semantic support.
-8. **Paraphrase invariance:** not estimable; the current casebook contains no paraphrase pairs.
+8. **Paraphrase invariance:** exact diagnosis stability across the one FR-EQ-01 equivalent-procedure pair. This is a one-pair descriptive check, not a stable estimate.
 
 ## Analysis and reporting
 
@@ -63,12 +65,12 @@ Report all eight expected observations, successful parses, failures, and pair de
 ## Limitations
 
 - Synthetic researcher-authored examples, not real student responses.
-- Only eight attempts and four pairs.
+- Only eight attempts, three counterfactual pairs, and one paraphrase/equivalent-procedure pair.
 - Targets are authored by one researcher and have not been independently reviewed or adjudicated.
 - Structural pair matching does not guarantee that only one reasoning feature changes.
 - Prompt label definitions may prime the model toward the available taxonomy.
 - Exact evidence substring matching is not semantic grounding.
-- No paraphrase pairs, human annotation reliability, feedback-quality rubric, or learner outcome data.
+- The single paraphrase pair is authored, not independently validated; no human annotation reliability, feedback-quality rubric, or learner outcome data.
 - One local model run cannot establish general tutor capability.
 
 ## Reproduction
