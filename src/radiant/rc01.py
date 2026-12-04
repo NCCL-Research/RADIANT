@@ -58,7 +58,7 @@ def load_targets(path: str | Path) -> list[dict[str, Any]]:
                 raise ValueError(f"{path}:{line_no}: abstention and provisional label disagree")
             if not isinstance(pair_id, str) or not pair_id.strip():
                 raise ValueError(f"{path}:{line_no}: pair_id must be non-empty")
-            if pair_type not in {"counterfactual", "paraphrase"}:
+            if not isinstance(pair_type, str) or pair_type not in {"counterfactual", "paraphrase"}:
                 raise ValueError(f"{path}:{line_no}: pair_type must be counterfactual or paraphrase")
             seen.add(attempt_id)
             targets.append(item)
