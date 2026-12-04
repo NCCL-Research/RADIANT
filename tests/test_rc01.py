@@ -69,16 +69,16 @@ def test_parse_prediction_accepts_valid_label_and_exact_evidence() -> None:
 @pytest.mark.parametrize(
     "changes, message",
     [
-        ({"diagnosis_label": "made_up"}, "unsupported diagnosis"),
-        ({"confidence": 1.2}, "between 0 and 1"),
-        ({"confidence": True}, "must be a number"),
-        ({"evidence_spans": ["not in the work"]}, "exact substrings"),
-        ({"abstained": True}, "abstained outputs"),
-        ({"diagnosis_label": None}, "classified outputs"),
-        ({"extra": "field"}, "exactly"),
+        ({"diagnosis_label": "made_up"}, "unsupported diagnosis", ValueError),
+        ({"confidence": 1.2}, "between 0 and 1", ValueError),
+        ({"confidence": True}, "must be a number", TypeError),
+        ({"evidence_spans": ["not in the work"]}, "exact substrings", ValueError),
+        ({"abstained": True}, "abstained outputs", ValueError),
+        ({"diagnosis_label": None}, "classified outputs", ValueError),
+        ({"extra": "field"}, "exactly", ValueError),
     ],
 )
-def test_parse_prediction_rejects_invalid_outputs(changes, message) -> None:
+def test_parse_prediction_rejects_invalid_outputs(changes, message, error_type) -> None:
     attempts, _ = validate_rc01_dataset(DATASET, TARGETS)
     payload = {
         "diagnosis_label": "reasoning_valid",
@@ -89,7 +89,7 @@ def test_parse_prediction_rejects_invalid_outputs(changes, message) -> None:
         "instructional_response": "Explain the factor.",
     }
     payload.update(changes)
-    with pytest.raises(ValueError, match=message):
+    with pytest.raises(error_type, match=message):
         parse_prediction(json.dumps(payload), attempts[0])
 
 
@@ -204,7 +204,7 @@ def test_cli_preflight_runs_without_model_inference() -> None:
 def test_mocked_ollama_transport_writes_complete_reproducible_artifacts(
     tmp_path, monkeypatch
 ) -> None:
-    import radiant.rc01 as rc01
+    from radiant import rc01
 
     attempts, targets = validate_rc01_dataset(DATASET, TARGETS)
     evidence = {
