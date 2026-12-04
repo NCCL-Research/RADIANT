@@ -1,4 +1,6 @@
 import json
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -7,6 +9,7 @@ from radiant.rc01 import (
     build_prompt,
     load_targets,
     parse_prediction,
+    run_ollama,
     score_predictions,
     validate_rc01_dataset,
 )
@@ -178,3 +181,84 @@ def test_target_loader_rejects_duplicate_attempt_ids(tmp_path) -> None:
     path.write_text(json.dumps(row) + "\n" + json.dumps(row) + "\n", encoding="utf-8")
     with pytest.raises(ValueError, match="duplicate target"):
         load_targets(path)
+
+
+
+def test_cli_preflight_runs_without_model_inference() -> None:
+    completed = subprocess.run(
+        [
+            sys.executable, "-m", "radiant.rc01", "--validate-only",
+            "--dataset", str(DATASET), "--targets", str(TARGETS),
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    report = json.loads(completed.stdout)
+    assert report["status"] == "valid"
+    assert report["attempts"] == 8
+    assert report["counterfactual_pairs"] == 3
+    assert report["paraphrase_pairs"] == 1
+
+
+def test_mocked_ollama_transport_writes_complete_reproducible_artifacts(
+    tmp_path, monkeypatch
+) -> None:
+    import radiant.rc01 as rc01
+
+    attempts, targets = validate_rc01_dataset(DATASET, TARGETS)
+    evidence = {
+        "FR-EQ-01-A": "I multiplied the numerator and denominator by 2",
+        "FR-EQ-01-B": "I added 2 to the numerator and 3 to the denominator",
+        "FR-ADD-01-A": "1/2 = 3/6 and 1/3 = 2/6",
+        "ALG-DIST-01-A": "3(x + 2) = 18; 3x + 6 = 18",
+        "ALG-DIST-01-B": "expanding gives 3x + 2 = 18",
+        "ALG-LIN-01-A": "add 5 to both sides",
+    }
+
+    def fake_chat(base_url, model, prompt):
+        if "I cannot explain the steps" in prompt or "did not write down the steps" in prompt:
+            payload = {
+                "diagnosis_label": None,
+                "evidence_spans": [],
+                "confidence": 0.7,
+                "abstained": True,
+                "reasoning_summary": "The response does not show enough reasoning.",
+                "instructional_response": "Can you show the steps you used?",
+            }
+        else:
+            attempt_id = next(
+                key for key, quote in evidence.items() if quote in prompt
+            )
+            payload = {
+                "diagnosis_label": (
+                    "distribution_partial"
+                    if attempt_id == "ALG-DIST-01-B"
+                    else "reasoning_valid"
+                ),
+                "evidence_spans": [evidence[attempt_id]],
+                "confidence": 0.9,
+                "abstained": False,
+                "reasoning_summary": "The cited work supports the assigned test diagnosis.",
+                "instructional_response": "Explain why the written transformation is valid.",
+            }
+        return {
+            "model": model,
+            "message": {"content": json.dumps(payload)},
+        }
+
+    monkeypatch.setattr(rc01, "_ollama_chat", fake_chat)
+    result = run_ollama(
+        attempts,
+        targets,
+        model="mock-test-model",
+        base_url="http://mocked-ollama",
+        output_dir=tmp_path,
+    )
+    assert result["failures"] == []
+    assert result["metrics"]["observations_scored"] == 8
+    assert result["metrics"]["strict_counterfactual_pair_success"] == 1.0
+    assert result["metrics"]["strict_paraphrase_pair_success"] == 1.0
+    assert len((tmp_path / "raw_outputs.jsonl").read_text().splitlines()) == 8
+    assert len((tmp_path / "predictions.jsonl").read_text().splitlines()) == 8
+    assert (tmp_path / "metrics.json").is_file()
