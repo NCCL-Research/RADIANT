@@ -24,13 +24,17 @@ def test_rc01_preflight_covers_all_eight_cases_and_four_pairs() -> None:
     assert len({item["pair_id"] for item in targets}) == 4
 
 
-def test_prompt_does_not_leak_target_or_pair_metadata() -> None:
+def test_prompt_does_not_leak_case_specific_target_or_pair_metadata() -> None:
     attempts, targets = validate_rc01_dataset(DATASET, TARGETS)
     attempt = attempts[0]
     prompt = build_prompt(attempt)
     target = next(item for item in targets if item["attempt_id"] == attempt.attempt_id)
-    assert target["provisional_label"] not in prompt
+    # The taxonomy is disclosed so the model can return a structured category;
+    # the case's assigned target and pair identity must remain hidden.
     assert target["pair_id"] not in prompt
+    assert target["attempt_id"] not in prompt
+    assert "provisional_label" not in prompt
+    assert "expected_abstention" not in prompt
     assert attempt.intermediate_work in prompt
 
 
