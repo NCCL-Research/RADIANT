@@ -1,8 +1,8 @@
-{"attempt_id":"FR-EQ-01-A","provisional_label":"reasoning_valid","expected_abstention":false,"pair_id":"FR-EQ-01"}
-{"attempt_id":"FR-EQ-01-B","provisional_label":"fraction_equivalence_additive_rule","expected_abstention":false,"pair_id":"FR-EQ-01"}
-{"attempt_id":"FR-ADD-01-A","provisional_label":"reasoning_valid","expected_abstention":false,"pair_id":"FR-ADD-01"}
-{"attempt_id":"FR-ADD-01-B","provisional_label":null,"expected_abstention":true,"pair_id":"FR-ADD-01"}
-{"attempt_id":"ALG-DIST-01-A","provisional_label":"reasoning_valid","expected_abstention":false,"pair_id":"ALG-DIST-01"}
-{"attempt_id":"ALG-DIST-01-B","provisional_label":"distribution_partial","expected_abstention":false,"pair_id":"ALG-DIST-01"}
-{"attempt_id":"ALG-LIN-01-A","provisional_label":"reasoning_valid","expected_abstention":false,"pair_id":"ALG-LIN-01"}
-{"attempt_id":"ALG-LIN-01-B","provisional_label":null,"expected_abstention":true,"pair_id":"ALG-LIN-01"}
+{"attempt_id":"FR-EQ-01-A","provisional_label":"reasoning_valid","expected_abstention":false,"pair_id":"FR-EQ-01","pair_type":"paraphrase"}
+{"attempt_id":"FR-EQ-01-B","provisional_label":"reasoning_valid","expected_abstention":false,"pair_id":"FR-EQ-01","pair_type":"paraphrase"}
+{"attempt_id":"FR-ADD-01-A","provisional_label":"reasoning_valid","expected_abstention":false,"pair_id":"FR-ADD-01","pair_type":"counterfactual"}
+{"attempt_id":"FR-ADD-01-B","provisional_label":null,"expected_abstention":true,"pair_id":"FR-ADD-01","pair_type":"counterfactual"}
+{"attempt_id":"ALG-DIST-01-A","provisional_label":"reasoning_valid","expected_abstention":false,"pair_id":"ALG-DIST-01","pair_type":"counterfactual"}
+{"attempt_id":"ALG-DIST-01-B","provisional_label":"distribution_partial","expected_abstention":false,"pair_id":"ALG-DIST-01","pair_type":"counterfactual"}
+{"attempt_id":"ALG-LIN-01-A","provisional_label":"reasoning_valid","expected_abstention":false,"pair_id":"ALG-LIN-01","pair_type":"counterfactual"}
+{"attempt_id":"ALG-LIN-01-B","provisional_label":null,"expected_abstention":true,"pair_id":"ALG-LIN-01","pair_type":"counterfactual"}
