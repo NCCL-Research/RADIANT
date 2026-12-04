@@ -19,7 +19,6 @@ from radiant.schema import Diagnosis, StudentAttempt
 
 PILOT_LABELS = frozenset({
     "reasoning_valid",
-    "fraction_equivalence_additive_rule",
     "distribution_partial",
 })
 ABSTAIN_LABEL = "__ABSTAIN__"
@@ -37,13 +36,16 @@ def load_targets(path: str | Path) -> list[dict[str, Any]]:
                 item = json.loads(line)
             except json.JSONDecodeError as exc:
                 raise ValueError(f"{path}:{line_no}: invalid JSON: {exc.msg}") from exc
-            required = {"attempt_id", "provisional_label", "expected_abstention", "pair_id"}
+            required = {
+                "attempt_id", "provisional_label", "expected_abstention", "pair_id", "pair_type"
+            }
             if not isinstance(item, dict) or set(item) != required:
                 raise ValueError(f"{path}:{line_no}: target must contain exactly {sorted(required)}")
             attempt_id = item["attempt_id"]
             label = item["provisional_label"]
             abstain = item["expected_abstention"]
             pair_id = item["pair_id"]
+            pair_type = item["pair_type"]
             if not isinstance(attempt_id, str) or not attempt_id.strip():
                 raise ValueError(f"{path}:{line_no}: attempt_id must be non-empty")
             if attempt_id in seen:
@@ -56,6 +58,8 @@ def load_targets(path: str | Path) -> list[dict[str, Any]]:
                 raise ValueError(f"{path}:{line_no}: abstention and provisional label disagree")
             if not isinstance(pair_id, str) or not pair_id.strip():
                 raise ValueError(f"{path}:{line_no}: pair_id must be non-empty")
+            if pair_type not in {"counterfactual", "paraphrase"}:
+                raise ValueError(f"{path}:{line_no}: pair_type must be counterfactual or paraphrase")
             seen.add(attempt_id)
             targets.append(item)
     if not targets:
@@ -87,8 +91,14 @@ def validate_rc01_dataset(
     for pair_id, members in by_pair.items():
         if len(members) != 2:
             raise ValueError(f"target pair {pair_id!r} must contain exactly two records")
-        if members[0]["provisional_label"] == members[1]["provisional_label"]:
-            raise ValueError(f"target pair {pair_id!r} must specify distinct diagnoses")
+        pair_types = {item["pair_type"] for item in members}
+        if len(pair_types) != 1:
+            raise ValueError(f"target pair {pair_id!r} must have one consistent pair_type")
+        labels = [item["provisional_label"] for item in members]
+        if pair_types == {"counterfactual"} and labels[0] == labels[1]:
+            raise ValueError(f"counterfactual pair {pair_id!r} must specify distinct targets")
+        if pair_types == {"paraphrase"} and labels[0] != labels[1]:
+            raise ValueError(f"paraphrase pair {pair_id!r} must specify equivalent targets")
     return attempts, targets
 
 
@@ -141,7 +151,9 @@ def parse_prediction(raw_content: str, attempt: StudentAttempt) -> tuple[Diagnos
     if not isinstance(payload, dict) or set(payload) != required:
         raise ValueError(f"model output must contain exactly {sorted(required)}")
     label = payload["diagnosis_label"]
-    if label is not None and label not in PILOT_LABELS:
+    if label is not None and (
+        not isinstance(label, str) or label not in PILOT_LABELS
+    ):
         raise ValueError(f"unsupported diagnosis_label: {label!r}")
     confidence = payload["confidence"]
     if isinstance(confidence, bool) or not isinstance(confidence, (int, float)):
@@ -206,24 +218,52 @@ def score_predictions(
         denom = 2 * tp + fp + fn
         class_f1.append(2 * tp / denom if denom else 0.0)
 
-    pair_members: dict[str, list[str]] = {}
+    pair_members: dict[str, list[dict[str, Any]]] = {}
     for target in targets:
-        pair_members.setdefault(target["pair_id"], []).append(target["attempt_id"])
-    pair_evaluable = 0
-    pair_changed = 0
-    pair_exact = 0
-    for ids in pair_members.values():
-        if len(ids) != 2 or not all(item_id in predictions for item_id in ids):
+        pair_members.setdefault(target["pair_id"], []).append(target)
+    counterfactual_groups = [
+        members for members in pair_members.values()
+        if members[0]["pair_type"] == "counterfactual"
+    ]
+    paraphrase_groups = [
+        members for members in pair_members.values()
+        if members[0]["pair_type"] == "paraphrase"
+    ]
+
+    cf_evaluable = 0
+    cf_changed = 0
+    cf_exact = 0
+    for members in counterfactual_groups:
+        ids = [item["attempt_id"] for item in members]
+        if not all(item_id in predictions for item_id in ids):
             continue
-        pair_evaluable += 1
+        cf_evaluable += 1
         predicted_labels = [_label_for_score(predictions[item_id]["diagnosis"]) for item_id in ids]
         target_labels = [
-            ABSTAIN_LABEL if target_by_id[item_id]["expected_abstention"]
-            else target_by_id[item_id]["provisional_label"]
-            for item_id in ids
+            ABSTAIN_LABEL if item["expected_abstention"] else item["provisional_label"]
+            for item in members
         ]
-        pair_changed += predicted_labels[0] != predicted_labels[1]
-        pair_exact += predicted_labels == target_labels
+        cf_changed += predicted_labels[0] != predicted_labels[1]
+        cf_exact += predicted_labels == target_labels
+
+    para_evaluable = 0
+    para_invariant = 0
+    para_exact = 0
+    for members in paraphrase_groups:
+        ids = [item["attempt_id"] for item in members]
+        if not all(item_id in predictions for item_id in ids):
+            continue
+        para_evaluable += 1
+        predicted_labels = [_label_for_score(predictions[item_id]["diagnosis"]) for item_id in ids]
+        target_labels = [
+            ABSTAIN_LABEL if item["expected_abstention"] else item["provisional_label"]
+            for item in members
+        ]
+        para_invariant += (
+            predicted_labels[0] == predicted_labels[1]
+            and predicted_labels[0] != ABSTAIN_LABEL
+        )
+        para_exact += predicted_labels == target_labels
 
     abstention_cases = [
         item_id for item_id in valid_ids if target_by_id[item_id]["expected_abstention"]
@@ -248,15 +288,23 @@ def score_predictions(
             sum(class_f1) / len(class_f1) if class_f1 else None
         ),
         "confusion_matrix": confusion,
-        "counterfactual_pairs_expected": len(pair_members),
-        "counterfactual_pairs_evaluable": pair_evaluable,
+        "counterfactual_pairs_expected": len(counterfactual_groups),
+        "counterfactual_pairs_evaluable": cf_evaluable,
         "counterfactual_label_change_rate": (
-            pair_changed / pair_evaluable if pair_evaluable else None
+            cf_changed / cf_evaluable if cf_evaluable else None
         ),
         "strict_counterfactual_pair_success": (
-            pair_exact / pair_evaluable if pair_evaluable else None
+            cf_exact / cf_evaluable if cf_evaluable else None
         ),
-        "strict_counterfactual_pair_success_count": pair_exact,
+        "strict_counterfactual_pair_success_count": cf_exact,
+        "paraphrase_pairs_expected": len(paraphrase_groups),
+        "paraphrase_pairs_evaluable": para_evaluable,
+        "paraphrase_invariance": (
+            para_invariant / para_evaluable if para_evaluable else None
+        ),
+        "strict_paraphrase_pair_success": (
+            para_exact / para_evaluable if para_evaluable else None
+        ),
         "appropriate_abstention": {
             "count": appropriate_abstentions,
             "denominator": len(abstention_cases),
@@ -273,8 +321,7 @@ def score_predictions(
                 if classifiable_cases else None
             ),
         },
-        "paraphrase_invariance": None,
-        "paraphrase_note": "No paraphrase pairs are present in the eight-record pilot.",
+        "paraphrase_note": "One paraphrase-equivalence pair is present; interpret its estimate descriptively only.",
         "reference_status": "single_researcher_provisional_targets_not_independent_ground_truth",
     }
 
@@ -392,6 +439,12 @@ def main() -> int:
             "status": "valid",
             "attempts": len(attempts),
             "pairs": len({item["pair_id"] for item in targets}),
+            "counterfactual_pairs": sum(
+                item["pair_type"] == "counterfactual" for item in targets
+            ) // 2,
+            "paraphrase_pairs": sum(
+                item["pair_type"] == "paraphrase" for item in targets
+            ) // 2,
             "target_provenance": "single-researcher provisional; not independent annotations",
         }, indent=2))
         return 0
