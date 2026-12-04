@@ -67,7 +67,7 @@ def test_parse_prediction_accepts_valid_label_and_exact_evidence() -> None:
 
 
 @pytest.mark.parametrize(
-    "changes, message",
+    "changes, message, error_type",
     [
         ({"diagnosis_label": "made_up"}, "unsupported diagnosis", ValueError),
         ({"confidence": 1.2}, "between 0 and 1", ValueError),
