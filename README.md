@@ -32,6 +32,10 @@ src/radiant/
   annotations.py  Independent first-pass annotation records and JSONL I/O
   metrics.py      Dependency-free metrics, including confusion matrices
   evaluation.py   Pair-aware metrics operating on typed diagnosis records
+  rc01.py         RC01 preflight, structured Ollama adapter, and paired scoring
+data/
+  pilot_casebook_author_draft.jsonl
+  rc01_author_provisional_targets.jsonl
 tests/
   test_package.py
   test_schema.py
@@ -40,11 +44,14 @@ tests/
   test_datasets.py
   test_casebook_validation.py
   test_pilot_casebook.py
+  test_rc01.py
 docs/
   DATA_AND_LABEL_SCHEMA.md
   METRIC_DEFINITIONS.md
   ANNOTATION_PROTOCOL.md
   IMPLEMENTATION_ROADMAP.md
+  RC01_PROTOCOL.md
+  RC01_REPORT.md
 ```
 
 ## Setup
@@ -67,7 +74,25 @@ The JSONL validator checks record shape, required fields, unknown fields, and du
 
 The eight-record synthetic pilot casebook passes the structural pair checks and remains unannotated. A separate first-pass annotation schema preserves each annotator's records independently and validates label/evidence completeness and exact quotation traceability. These checks do not establish semantic support or adjudicate disagreements. The casebook is researcher-authored material, not student data, an independently validated benchmark, or evidence of model performance. See [pilot casebook](data/pilot_casebook_author_draft.jsonl), [annotation protocol](docs/ANNOTATION_PROTOCOL.md), and [implementation roadmap](docs/IMPLEMENTATION_ROADMAP.md).
 
-The finalized reasoning taxonomy, independent annotations, model adapter, and real model evaluation are not yet complete. No diagnostic performance results are claimed.
+The RC01 runner is available as a local evaluation adapter. It validates the eight-record synthetic casebook and its separate provisional target file, creates blind prompts, calls a local Ollama chat endpoint, validates structured JSON outputs and exact evidence quotations, and writes raw outputs, predictions, and metrics. It reports provisional target agreement, strict counterfactual-pair success, paraphrase invariance, and abstention separately.
+
+The eight-record RC01 pilot contains three counterfactual pairs and one equivalent-procedure/paraphrase pair. Its reference targets are single-researcher provisional codes, not independent annotations or validated ground truth. The model adapter has not yet been run against a live model; no diagnostic performance results are claimed.
+
+Validate the pilot without inference:
+
+```bash
+python -m radiant.rc01 --validate-only
+```
+
+Run a local model after starting Ollama:
+
+```bash
+ollama serve
+ollama pull llama3.2:3b
+python -m radiant.rc01 --model llama3.2:3b --output results/rc01-llama3.2-3b
+```
+
+The local model's exact revision/digest and Ollama version should be recorded with the generated artifacts before comparing runs.
 
 ## Research integrity and data protection
 

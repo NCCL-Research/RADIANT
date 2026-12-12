@@ -21,11 +21,13 @@ These are candidate labels for the pilot, not a validated taxonomy. Apply a labe
 | Label | Operational definition | Do not apply when |
 |---|---|---|
 | `reasoning_valid` | The visible mathematical steps are valid and support the stated result. | The work is absent, materially incomplete, or contains an unresolved invalid step. |
-| `fraction_equivalence_additive_rule` | The work explicitly treats adding the same or related quantities to numerator and denominator as a general way to create an equivalent fraction. | The work uses a valid common scaling factor or does not reveal the transformation rule. |
+| `fraction_equivalence_additive_rule` | The work explicitly treats adding the same fixed addend to numerator and denominator (rather than applying the same multiplicative factor) as a general equivalence rule. | The work adds the original numerator to itself and the original denominator to itself; that doubles both terms and is equivalent to multiplying by 2. |
 | `distribution_partial` | The work expands a product over a sum but applies the multiplier to only one term. | The expression is not being expanded or the evidence is insufficient to infer the operation. |
 | `insufficient_evidence` | The submitted work does not reveal enough reasoning to distinguish a valid method from a misconception. This is an evidence-status outcome, not a misconception diagnosis. | The work contains enough explicit steps to support a more specific label. |
 
-Do not force every attempt into a misconception category. Annotators may mark a case ambiguous or out of scope and explain why. Multiple labels should be used only when distinct, independently supported patterns are present; do not multiply labels for one underlying error.
+Do not force every attempt into a misconception category. Annotators may mark a case ambiguous or out of scope and explain why.
+
+**Boundary example:** For 2/3, the transformation (2 + 2)/(3 + 3) = 4/6 is valid because it doubles both numerator and denominator. It must not be labelled as an additive-equivalence misconception. By contrast, adding the same fixed number to numerator and denominator (for example, changing 2/3 to 3/4 by adding 1 to both) does not generally preserve the fraction. Multiple labels should be used only when distinct, independently supported patterns are present; do not multiply labels for one underlying error.
 
 ## Evidence-span rules
 
