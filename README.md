@@ -55,6 +55,7 @@ docs/
   METRIC_DEFINITIONS.md
   ANNOTATION_PROTOCOL.md
   SCORING_RUBRIC.md
+  BENCHMARK_V2.md
   IMPLEMENTATION_ROADMAP.md
   RC01_PROTOCOL.md
   RC01_REPORT.md
@@ -84,7 +85,7 @@ The JSONL validator checks record shape, required fields, unknown fields, and du
 
 The eight-record synthetic pilot casebook passes the structural pair checks and remains unannotated. A separate first-pass annotation schema preserves each annotator's records independently and validates label/evidence completeness and exact quotation traceability. These checks do not establish semantic support or adjudicate disagreements. The casebook is researcher-authored material, not student data, an independently validated benchmark, or evidence of model performance. See [pilot casebook](data/pilot_casebook_author_draft.jsonl), [annotation protocol](docs/ANNOTATION_PROTOCOL.md), [scoring rubric](docs/SCORING_RUBRIC.md), and [implementation roadmap](docs/IMPLEMENTATION_ROADMAP.md).
 
-The scoring rubric defines proposed 0–4 anchored ratings for diagnostic competence and Socratic tutoring behaviour, alongside probability-based calibration metrics. It is a proposed instrument and has not yet been independently validated. The dimensions are reported separately; no arbitrary weighted composite is treated as established.
+Benchmark v2 adds 12 synthetic attempts in six matched pairs, with a provisional label manual and exact evidence annotations. See [BENCHMARK_V2.md](docs/BENCHMARK_V2.md). Structural pair and evidence-span traceability checks passed; this does not establish semantic validity or independent reference status.\n\nThe scoring rubric defines proposed 0–4 anchored ratings for diagnostic competence and Socratic tutoring behaviour, alongside probability-based calibration metrics. It is a proposed instrument and has not yet been independently validated. The dimensions are reported separately; no arbitrary weighted composite is treated as established.
 
 The RC01 runner is available as a local evaluation adapter. It validates the eight-record synthetic casebook and its separate provisional target file, creates blind prompts, calls a local Ollama chat endpoint, validates structured JSON outputs and exact evidence quotations, and writes raw outputs, predictions, and metrics. It reports provisional target agreement, strict counterfactual-pair success, paraphrase invariance, and abstention separately.
 
