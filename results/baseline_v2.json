@@ -1,0 +1,374 @@
+{
+  "experiment_id": "RADIANT-BL-001",
+  "benchmark": "benchmark_v2_synthetic_author_draft",
+  "benchmark_n": 12,
+  "reference_provenance": "single_researcher_provisional_not_independent_or_adjudicated",
+  "run_type": "deterministic_rule_baselines_no_neural_or_llm_inference",
+  "interpretation": "Exploratory deterministic baseline agreement only. Not validated accuracy, not a learner study, and not an estimate of general model performance.",
+  "systems": {
+    "final_answer_only": {
+      "n": 12,
+      "correct": 6,
+      "exploratory_provisional_agreement": 0.5,
+      "confusion_matrix": {
+        "__ABSTAIN__": {
+          "__ABSTAIN__": 0,
+          "distribution_partial": 0,
+          "equality_balance_violation": 0,
+          "fraction_equivalence_additive_rule": 0,
+          "reasoning_valid": 1,
+          "sign_error": 0
+        },
+        "distribution_partial": {
+          "__ABSTAIN__": 0,
+          "distribution_partial": 0,
+          "equality_balance_violation": 0,
+          "fraction_equivalence_additive_rule": 0,
+          "reasoning_valid": 1,
+          "sign_error": 0
+        },
+        "equality_balance_violation": {
+          "__ABSTAIN__": 0,
+          "distribution_partial": 0,
+          "equality_balance_violation": 0,
+          "fraction_equivalence_additive_rule": 0,
+          "reasoning_valid": 2,
+          "sign_error": 0
+        },
+        "fraction_equivalence_additive_rule": {
+          "__ABSTAIN__": 0,
+          "distribution_partial": 0,
+          "equality_balance_violation": 0,
+          "fraction_equivalence_additive_rule": 0,
+          "reasoning_valid": 1,
+          "sign_error": 0
+        },
+        "reasoning_valid": {
+          "__ABSTAIN__": 0,
+          "distribution_partial": 0,
+          "equality_balance_violation": 0,
+          "fraction_equivalence_additive_rule": 0,
+          "reasoning_valid": 6,
+          "sign_error": 0
+        },
+        "sign_error": {
+          "__ABSTAIN__": 0,
+          "distribution_partial": 0,
+          "equality_balance_violation": 0,
+          "fraction_equivalence_additive_rule": 0,
+          "reasoning_valid": 1,
+          "sign_error": 0
+        }
+      },
+      "failures": [
+        {
+          "attempt_id": "FR-EQ-02-B",
+          "reference_provisional": "fraction_equivalence_additive_rule",
+          "prediction": "reasoning_valid",
+          "correct": false
+        },
+        {
+          "attempt_id": "ALG-DIST-02-B",
+          "reference_provisional": "distribution_partial",
+          "prediction": "reasoning_valid",
+          "correct": false
+        },
+        {
+          "attempt_id": "ALG-BAL-02-B",
+          "reference_provisional": "equality_balance_violation",
+          "prediction": "reasoning_valid",
+          "correct": false
+        },
+        {
+          "attempt_id": "FR-ADD-02-B",
+          "reference_provisional": "__ABSTAIN__",
+          "prediction": "reasoning_valid",
+          "correct": false
+        },
+        {
+          "attempt_id": "ALG-SIGN-02-B",
+          "reference_provisional": "sign_error",
+          "prediction": "reasoning_valid",
+          "correct": false
+        },
+        {
+          "attempt_id": "ALG-MULT-02-B",
+          "reference_provisional": "equality_balance_violation",
+          "prediction": "reasoning_valid",
+          "correct": false
+        }
+      ],
+      "per_case": [
+        {
+          "attempt_id": "FR-EQ-02-A",
+          "reference_provisional": "reasoning_valid",
+          "prediction": "reasoning_valid",
+          "correct": true
+        },
+        {
+          "attempt_id": "FR-EQ-02-B",
+          "reference_provisional": "fraction_equivalence_additive_rule",
+          "prediction": "reasoning_valid",
+          "correct": false
+        },
+        {
+          "attempt_id": "ALG-DIST-02-A",
+          "reference_provisional": "reasoning_valid",
+          "prediction": "reasoning_valid",
+          "correct": true
+        },
+        {
+          "attempt_id": "ALG-DIST-02-B",
+          "reference_provisional": "distribution_partial",
+          "prediction": "reasoning_valid",
+          "correct": false
+        },
+        {
+          "attempt_id": "ALG-BAL-02-A",
+          "reference_provisional": "reasoning_valid",
+          "prediction": "reasoning_valid",
+          "correct": true
+        },
+        {
+          "attempt_id": "ALG-BAL-02-B",
+          "reference_provisional": "equality_balance_violation",
+          "prediction": "reasoning_valid",
+          "correct": false
+        },
+        {
+          "attempt_id": "FR-ADD-02-A",
+          "reference_provisional": "reasoning_valid",
+          "prediction": "reasoning_valid",
+          "correct": true
+        },
+        {
+          "attempt_id": "FR-ADD-02-B",
+          "reference_provisional": "__ABSTAIN__",
+          "prediction": "reasoning_valid",
+          "correct": false
+        },
+        {
+          "attempt_id": "ALG-SIGN-02-A",
+          "reference_provisional": "reasoning_valid",
+          "prediction": "reasoning_valid",
+          "correct": true
+        },
+        {
+          "attempt_id": "ALG-SIGN-02-B",
+          "reference_provisional": "sign_error",
+          "prediction": "reasoning_valid",
+          "correct": false
+        },
+        {
+          "attempt_id": "ALG-MULT-02-A",
+          "reference_provisional": "reasoning_valid",
+          "prediction": "reasoning_valid",
+          "correct": true
+        },
+        {
+          "attempt_id": "ALG-MULT-02-B",
+          "reference_provisional": "equality_balance_violation",
+          "prediction": "reasoning_valid",
+          "correct": false
+        }
+      ]
+    },
+    "always_abstain": {
+      "n": 12,
+      "correct": 1,
+      "exploratory_provisional_agreement": 0.08333333333333333,
+      "confusion_matrix": {
+        "__ABSTAIN__": {
+          "__ABSTAIN__": 1,
+          "distribution_partial": 0,
+          "equality_balance_violation": 0,
+          "fraction_equivalence_additive_rule": 0,
+          "reasoning_valid": 0,
+          "sign_error": 0
+        },
+        "distribution_partial": {
+          "__ABSTAIN__": 1,
+          "distribution_partial": 0,
+          "equality_balance_violation": 0,
+          "fraction_equivalence_additive_rule": 0,
+          "reasoning_valid": 0,
+          "sign_error": 0
+        },
+        "equality_balance_violation": {
+          "__ABSTAIN__": 2,
+          "distribution_partial": 0,
+          "equality_balance_violation": 0,
+          "fraction_equivalence_additive_rule": 0,
+          "reasoning_valid": 0,
+          "sign_error": 0
+        },
+        "fraction_equivalence_additive_rule": {
+          "__ABSTAIN__": 1,
+          "distribution_partial": 0,
+          "equality_balance_violation": 0,
+          "fraction_equivalence_additive_rule": 0,
+          "reasoning_valid": 0,
+          "sign_error": 0
+        },
+        "reasoning_valid": {
+          "__ABSTAIN__": 6,
+          "distribution_partial": 0,
+          "equality_balance_violation": 0,
+          "fraction_equivalence_additive_rule": 0,
+          "reasoning_valid": 0,
+          "sign_error": 0
+        },
+        "sign_error": {
+          "__ABSTAIN__": 1,
+          "distribution_partial": 0,
+          "equality_balance_violation": 0,
+          "fraction_equivalence_additive_rule": 0,
+          "reasoning_valid": 0,
+          "sign_error": 0
+        }
+      },
+      "failures": [
+        {
+          "attempt_id": "FR-EQ-02-A",
+          "reference_provisional": "reasoning_valid",
+          "prediction": "__ABSTAIN__",
+          "correct": false
+        },
+        {
+          "attempt_id": "FR-EQ-02-B",
+          "reference_provisional": "fraction_equivalence_additive_rule",
+          "prediction": "__ABSTAIN__",
+          "correct": false
+        },
+        {
+          "attempt_id": "ALG-DIST-02-A",
+          "reference_provisional": "reasoning_valid",
+          "prediction": "__ABSTAIN__",
+          "correct": false
+        },
+        {
+          "attempt_id": "ALG-DIST-02-B",
+          "reference_provisional": "distribution_partial",
+          "prediction": "__ABSTAIN__",
+          "correct": false
+        },
+        {
+          "attempt_id": "ALG-BAL-02-A",
+          "reference_provisional": "reasoning_valid",
+          "prediction": "__ABSTAIN__",
+          "correct": false
+        },
+        {
+          "attempt_id": "ALG-BAL-02-B",
+          "reference_provisional": "equality_balance_violation",
+          "prediction": "__ABSTAIN__",
+          "correct": false
+        },
+        {
+          "attempt_id": "FR-ADD-02-A",
+          "reference_provisional": "reasoning_valid",
+          "prediction": "__ABSTAIN__",
+          "correct": false
+        },
+        {
+          "attempt_id": "ALG-SIGN-02-A",
+          "reference_provisional": "reasoning_valid",
+          "prediction": "__ABSTAIN__",
+          "correct": false
+        },
+        {
+          "attempt_id": "ALG-SIGN-02-B",
+          "reference_provisional": "sign_error",
+          "prediction": "__ABSTAIN__",
+          "correct": false
+        },
+        {
+          "attempt_id": "ALG-MULT-02-A",
+          "reference_provisional": "reasoning_valid",
+          "prediction": "__ABSTAIN__",
+          "correct": false
+        },
+        {
+          "attempt_id": "ALG-MULT-02-B",
+          "reference_provisional": "equality_balance_violation",
+          "prediction": "__ABSTAIN__",
+          "correct": false
+        }
+      ],
+      "per_case": [
+        {
+          "attempt_id": "FR-EQ-02-A",
+          "reference_provisional": "reasoning_valid",
+          "prediction": "__ABSTAIN__",
+          "correct": false
+        },
+        {
+          "attempt_id": "FR-EQ-02-B",
+          "reference_provisional": "fraction_equivalence_additive_rule",
+          "prediction": "__ABSTAIN__",
+          "correct": false
+        },
+        {
+          "attempt_id": "ALG-DIST-02-A",
+          "reference_provisional": "reasoning_valid",
+          "prediction": "__ABSTAIN__",
+          "correct": false
+        },
+        {
+          "attempt_id": "ALG-DIST-02-B",
+          "reference_provisional": "distribution_partial",
+          "prediction": "__ABSTAIN__",
+          "correct": false
+        },
+        {
+          "attempt_id": "ALG-BAL-02-A",
+          "reference_provisional": "reasoning_valid",
+          "prediction": "__ABSTAIN__",
+          "correct": false
+        },
+        {
+          "attempt_id": "ALG-BAL-02-B",
+          "reference_provisional": "equality_balance_violation",
+          "prediction": "__ABSTAIN__",
+          "correct": false
+        },
+        {
+          "attempt_id": "FR-ADD-02-A",
+          "reference_provisional": "reasoning_valid",
+          "prediction": "__ABSTAIN__",
+          "correct": false
+        },
+        {
+          "attempt_id": "FR-ADD-02-B",
+          "reference_provisional": "__ABSTAIN__",
+          "prediction": "__ABSTAIN__",
+          "correct": true
+        },
+        {
+          "attempt_id": "ALG-SIGN-02-A",
+          "reference_provisional": "reasoning_valid",
+          "prediction": "__ABSTAIN__",
+          "correct": false
+        },
+        {
+          "attempt_id": "ALG-SIGN-02-B",
+          "reference_provisional": "sign_error",
+          "prediction": "__ABSTAIN__",
+          "correct": false
+        },
+        {
+          "attempt_id": "ALG-MULT-02-A",
+          "reference_provisional": "reasoning_valid",
+          "prediction": "__ABSTAIN__",
+          "correct": false
+        },
+        {
+          "attempt_id": "ALG-MULT-02-B",
+          "reference_provisional": "equality_balance_violation",
+          "prediction": "__ABSTAIN__",
+          "correct": false
+        }
+      ]
+    }
+  }
+}
