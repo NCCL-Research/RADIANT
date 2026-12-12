@@ -39,6 +39,8 @@ data/
   rc01_author_provisional_targets.jsonl
   benchmark_v2_synthetic_author_draft.jsonl
   benchmark_v2_author_provisional_annotations.jsonl
+  benchmark_v2_blinded_annotation_packet.jsonl
+  benchmark_v2_independent_annotation_template.jsonl
 scripts/
   run_baselines.py
 tests/
@@ -61,6 +63,7 @@ docs/
   RC01_REPORT.md
   REFERENCE_ANSWERS_AND_ADJUDICATION.md
   BASELINE_EVALUATION_BL001.md
+  INDEPENDENT_ANNOTATION_PACKET_GUIDE.md
 results/
   baseline_v2.json
 ```
@@ -111,6 +114,11 @@ The local model's exact revision/digest and Ollama version should be recorded wi
 ### Benchmark v2 and reference status
 
 Benchmark v2 adds 12 synthetic attempts across six matched reasoning pairs. The accompanying annotations are explicitly single-researcher provisional labels with exact evidence spans; they are not independent reference answers or adjudicated ground truth. The reference and adjudication workflow is specified in [REFERENCE_ANSWERS_AND_ADJUDICATION.md](docs/REFERENCE_ANSWERS_AND_ADJUDICATION.md). Do not promote these labels to gold/reference status until the independent annotation and adjudication release gate is completed.
+
+
+### Independent annotation packet prepared
+
+A blinded 12-case packet and blank annotation template are now available for two independent reviewers. The packet excludes provisional labels, original attempt IDs, and pair identities. The [packet guide](docs/INDEPENDENT_ANNOTATION_PACKET_GUIDE.md) defines reviewer blinding, submission, evidence quoting, and freeze procedures. This is preparation only: no independent reviewer submissions have been received, and the provisional labels remain unverified.
 
 ### Deterministic baseline evaluation
 
