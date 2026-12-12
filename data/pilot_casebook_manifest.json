@@ -1,0 +1,36 @@
+{
+  "manifest_schema_version": "1.0",
+  "benchmark_id": "radiant-pilot-casebook",
+  "benchmark_version": "0.1.0",
+  "title": "RADIANT synthetic pilot casebook",
+  "status": "synthetic_author_draft",
+  "data_file": "pilot_casebook_author_draft.jsonl",
+  "record_count": 8,
+  "provenance": {
+    "kind": "researcher_authored_synthetic",
+    "description": "Eight invented attempts authored for software and annotation-procedure development; not collected from learners.",
+    "contains_student_data": false
+  },
+  "annotation": {
+    "status": "not_annotated",
+    "independent_review": "not_completed",
+    "adjudication": "not_completed"
+  },
+  "scope": {
+    "domains": ["fraction equivalence", "fraction addition", "introductory algebra"],
+    "intended_use": "Exercise data loading, pair-structure checks, annotation workflows, and research-protocol development.",
+    "not_validated_for": [
+      "Estimating AI tutor performance",
+      "Representing the prevalence of learner misconceptions",
+      "Confirmatory or generalizable educational claims",
+      "Use as a held-out benchmark"
+    ]
+  },
+  "limitations": [
+    "Researcher-authored synthetic examples only.",
+    "No independent case-validity review has been completed.",
+    "No independent annotations or adjudication have been completed.",
+    "Structural pair checks do not establish that a contrast isolates one intended reasoning feature.",
+    "No model outputs or performance results are included."
+  ]
+}
