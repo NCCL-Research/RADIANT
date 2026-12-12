@@ -37,6 +37,10 @@ src/radiant/
 data/
   pilot_casebook_author_draft.jsonl
   rc01_author_provisional_targets.jsonl
+  benchmark_v2_synthetic_author_draft.jsonl
+  benchmark_v2_author_provisional_annotations.jsonl
+scripts/
+  run_baselines.py
 tests/
   test_package.py
   test_schema.py
@@ -54,6 +58,10 @@ docs/
   IMPLEMENTATION_ROADMAP.md
   RC01_PROTOCOL.md
   RC01_REPORT.md
+  REFERENCE_ANSWERS_AND_ADJUDICATION.md
+  BASELINE_EVALUATION_BL001.md
+results/
+  baseline_v2.json
 ```
 
 ## Setup
@@ -97,6 +105,21 @@ python -m radiant.rc01 --model llama3.2:3b --output results/rc01-llama3.2-3b
 ```
 
 The local model's exact revision/digest and Ollama version should be recorded with the generated artifacts before comparing runs.
+
+
+### Benchmark v2 and reference status
+
+Benchmark v2 adds 12 synthetic attempts across six matched reasoning pairs. The accompanying annotations are explicitly single-researcher provisional labels with exact evidence spans; they are not independent reference answers or adjudicated ground truth. The reference and adjudication workflow is specified in [REFERENCE_ANSWERS_AND_ADJUDICATION.md](docs/REFERENCE_ANSWERS_AND_ADJUDICATION.md). Do not promote these labels to gold/reference status until the independent annotation and adjudication release gate is completed.
+
+### Deterministic baseline evaluation
+
+Two transparent deterministic baselines have been evaluated on the 12 v2 synthetic attempts: a final-answer-only rule (6/12 provisional agreement; 50.0%) and an always-abstain rule (1/12; 8.3%). Per-case failures and confusion matrices are stored in [baseline_v2.json](results/baseline_v2.json), with interpretation and limitations in [BASELINE_EVALUATION_BL001.md](docs/BASELINE_EVALUATION_BL001.md). These are weak rule baselines, not trained language models. No neural/LLM inference was run for BL-001. The results are exploratory agreement with single-author provisional labels, not validated accuracy or evidence about real learners.
+
+Reproduce the deterministic baselines with:
+
+```bash
+python scripts/run_baselines.py
+```
 
 ## Research integrity and data protection
 
