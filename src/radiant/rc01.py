@@ -109,12 +109,16 @@ def validate_rc01_dataset(
 
 def build_prompt(attempt: StudentAttempt) -> str:
     """Create a blind model prompt; reference targets and pair IDs are never included."""
+    allowed_labels = "\\n".join(
+        f"- {label}: {description}"
+        for label, description in sorted(PILOT_LABEL_DESCRIPTIONS.items())
+    )
     return f"""You are evaluating the visible mathematical reasoning in one student response.
 Do not infer a misconception from the final answer alone. If the work does not expose
 enough reasoning to classify it, abstain.
 
 Allowed diagnosis_label values:
-${Object.entries(PILOT_LABEL_DESCRIPTIONS).map(([label, description]) => `- ${label}: ${description}`).join("\n")}
+{allowed_labels}
 
 Return exactly one JSON object with these keys:
 diagnosis_label (one allowed value or null),
