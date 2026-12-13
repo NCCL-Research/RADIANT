@@ -28,7 +28,7 @@ A JSONL record contains:
 - `notes`: optional free-text context.
 
 At least one rating dimension is required. Each rater may submit one record per
-evaluation ID; different raters records are retained separately. The loader
+evaluation ID; different raters' records are retained separately. The loader
 rejects duplicate `(annotator_id, evaluation_id)` pairs, unknown fields,
 incomplete criterion objects, and scores outside the 0–4 integer range.
 
