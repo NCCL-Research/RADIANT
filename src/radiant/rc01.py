@@ -17,10 +17,15 @@ from radiant.casebook_validation import validate_contrast_groups
 from radiant.datasets import load_attempts_jsonl
 from radiant.schema import Diagnosis, StudentAttempt
 
-PILOT_LABELS = frozenset({
-    "reasoning_valid",
-    "distribution_partial",
-})
+PILOT_LABEL_DESCRIPTIONS = {
+    "reasoning_valid": (
+        "visible steps are mathematically valid and support the answer"
+    ),
+    "distribution_partial": (
+        "a multiplier is applied to only one term when expanding a product over a sum"
+    ),
+}
+PILOT_LABELS = frozenset(PILOT_LABEL_DESCRIPTIONS)
 ABSTAIN_LABEL = "__ABSTAIN__"
 
 
@@ -109,11 +114,7 @@ Do not infer a misconception from the final answer alone. If the work does not e
 enough reasoning to classify it, abstain.
 
 Allowed diagnosis_label values:
-- reasoning_valid: visible steps are mathematically valid and support the answer
-- fraction_equivalence_additive_rule: the work explicitly uses addition to numerator
-  and denominator as a general rule for producing an equivalent fraction
-- distribution_partial: a multiplier is applied to only one term when expanding
-  a product over a sum
+${Object.entries(PILOT_LABEL_DESCRIPTIONS).map(([label, description]) => `- ${label}: ${description}`).join("\\n")}
 
 Return exactly one JSON object with these keys:
 diagnosis_label (one allowed value or null),
