@@ -13,6 +13,13 @@ from radiant.evaluation import (
     validate_diagnosis_evidence,
 )
 from radiant.evidence_metrics import evidence_span_metrics
+from radiant.human_ratings import (
+    DiagnosticRatings,
+    HumanRating,
+    SocraticRatings,
+    load_human_ratings_jsonl,
+    write_human_ratings_jsonl,
+)
 from radiant.metrics import (
     accuracy,
     confusion_matrix,
@@ -41,9 +48,12 @@ __all__ = [
     "Annotation",
     "CounterfactualPair",
     "Diagnosis",
+    "DiagnosticRatings",
+    "HumanRating",
     "LabelEvidence",
     "ParaphrasePair",
     "ReferenceDiagnosis",
+    "SocraticRatings",
     "StudentAttempt",
     "accuracy",
     "confusion_matrix",
@@ -52,6 +62,7 @@ __all__ = [
     "coverage",
     "evidence_span_metrics",
     "load_annotations_jsonl",
+    "load_human_ratings_jsonl",
     "macro_f1",
     "multilabel_exact_match",
     "multilabel_per_class_metrics",
@@ -64,4 +75,5 @@ __all__ = [
     "validate_diagnosis_evidence",
     "validate_split_assignments",
     "write_annotations_jsonl",
+    "write_human_ratings_jsonl",
 ]
