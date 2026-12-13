@@ -40,7 +40,11 @@ BEHAVIOUR_FLAGS = frozenset(
 )
 
 
-def _validate_scores(scores: dict[str, int], expected: frozenset[str], field: str) -> None:
+def _validate_scores(
+    scores: dict[str, int],
+    expected: frozenset[str],
+    field: str,
+) -> None:
     if not isinstance(scores, dict) or set(scores) != expected:
         raise ValueError(f"{field} must contain exactly: {', '.join(sorted(expected))}")
     for name, score in scores.items():
@@ -112,11 +116,19 @@ class HumanRating:
             value = getattr(self, name)
             if not isinstance(value, str) or not value.strip():
                 raise ValueError(f"{name} must be a non-empty string")
-        if self.diagnosis is None and self.socratic is None and self.uncertainty_communication is None:
+        if (
+            self.diagnosis is None
+            and self.socratic is None
+            and self.uncertainty_communication is None
+        ):
             raise ValueError("at least one rating dimension must be supplied")
-        if self.diagnosis is not None and not isinstance(self.diagnosis, DiagnosticRatings):
+        if self.diagnosis is not None and not isinstance(
+            self.diagnosis, DiagnosticRatings
+        ):
             raise TypeError("diagnosis must be DiagnosticRatings or None")
-        if self.socratic is not None and not isinstance(self.socratic, SocraticRatings):
+        if self.socratic is not None and not isinstance(
+            self.socratic, SocraticRatings
+        ):
             raise TypeError("socratic must be SocraticRatings or None")
         if self.uncertainty_communication is not None and (
             isinstance(self.uncertainty_communication, bool)
@@ -125,7 +137,8 @@ class HumanRating:
         ):
             raise ValueError("uncertainty_communication must be an integer from 0 to 4")
         if not isinstance(self.behaviour_flags, tuple) or any(
-            flag not in BEHAVIOUR_FLAGS for flag in self.behaviour_flags
+            not isinstance(flag, str) or flag not in BEHAVIOUR_FLAGS
+            for flag in self.behaviour_flags
         ):
             raise ValueError("behaviour_flags contains an unknown flag")
         if len(self.behaviour_flags) != len(set(self.behaviour_flags)):
