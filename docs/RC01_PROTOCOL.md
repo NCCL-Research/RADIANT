@@ -36,7 +36,8 @@ These target assignments are one researcher's provisional mathematical interpret
 - **Manipulation:** The intermediate work shown to the tutor.
 - **Within-pair controls:** Exact task wording and final answer.
 - **Held constant across calls:** Prompt template, output schema, model identifier, temperature 0, seed 42, Ollama provider.
-- **Recorded:** Model identifier, endpoint, raw response, parsed prediction, confidence, evidence spans, abstention, and instructional response.
+- **Recorded:** Model identifier, endpoint, raw response, parsed prediction, confidence, evidence spans, abstention, instructional response, UTC run timestamps, elapsed time, Python/RADIANT versions, code commit when supplied, prompt-template version, and per-attempt prompt SHA-256.
+- **Optional environment metadata:** Set `RADIANT_CODE_COMMIT` (or use GitHub Actions `GITHUB_SHA`), `OLLAMA_VERSION`, and `OLLAMA_MODEL_DIGEST` before running. The latter two are recorded as `null` when not supplied; the runner does not guess them or claim that the Ollama chat response contains an immutable model digest.
 
 The eight cases differ in topic and length. This is a four-pair feasibility pilot, not a balanced factorial design. The target labels are not shown to the evaluated model; the prompt includes only the allowed label definitions.
 
@@ -85,4 +86,4 @@ Run against a local Ollama server:
     ollama pull llama3.2:3b
     python -m radiant.rc01 --model llama3.2:3b --output results/rc01-llama3.2-3b
 
-The runner writes raw_outputs.jsonl, predictions.jsonl, and metrics.json. Preserve these files unchanged. Record the Ollama version and exact model digest alongside the output before comparing runs.
+The runner writes raw_outputs.jsonl, predictions.jsonl, and metrics.json. Preserve these files unchanged. `metrics.json` includes run timestamps, elapsed time, software versions, optional code commit/Ollama version/model digest metadata, and the prompt-template version. Each raw-output record includes a SHA-256 hash of the exact submitted prompt. Before comparing runs, populate `OLLAMA_VERSION` and `OLLAMA_MODEL_DIGEST` from the local Ollama installation; these remain null if omitted.

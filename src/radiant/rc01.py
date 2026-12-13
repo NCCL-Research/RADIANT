@@ -6,13 +6,19 @@ It supports local Ollama chat inference and records raw responses before scoring
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
+import os
+import platform
+import time
 import urllib.error
 import urllib.request
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from radiant import __version__ as RADIANT_VERSION
 from radiant.casebook_validation import validate_contrast_groups
 from radiant.datasets import load_attempts_jsonl
 from radiant.schema import Diagnosis, StudentAttempt
@@ -27,6 +33,7 @@ PILOT_LABEL_DESCRIPTIONS = {
 }
 PILOT_LABELS = frozenset(PILOT_LABEL_DESCRIPTIONS)
 ABSTAIN_LABEL = "__ABSTAIN__"
+PROMPT_TEMPLATE_VERSION = "rc01-prompt-v1"
 
 
 def load_targets(path: str | Path) -> list[dict[str, Any]]:
@@ -361,6 +368,8 @@ def run_ollama(
     """Run one deterministic Ollama request per attempt and preserve raw outputs."""
     destination = Path(output_dir)
     destination.mkdir(parents=True, exist_ok=True)
+    run_started_at = datetime.now(UTC)
+    run_started_monotonic = time.monotonic()
     predictions: dict[str, dict[str, Any]] = {}
     raw_records: list[dict[str, Any]] = []
     failures: list[dict[str, str]] = []
@@ -377,6 +386,7 @@ def run_ollama(
             raw_records.append({
                 "attempt_id": attempt.attempt_id,
                 "request_prompt": prompt,
+                "prompt_sha256": hashlib.sha256(prompt.encode("utf-8")).hexdigest(),
                 "raw_response": response,
                 "parse_status": "valid",
             })
@@ -387,6 +397,7 @@ def run_ollama(
             raw_records.append({
                 "attempt_id": attempt.attempt_id,
                 "request_prompt": prompt,
+                "prompt_sha256": hashlib.sha256(prompt.encode("utf-8")).hexdigest(),
                 "raw_response": None,
                 "parse_status": "failed",
                 "error": message,
@@ -414,8 +425,21 @@ def run_ollama(
             stream.write(json.dumps(record, ensure_ascii=False) + "\n")
 
     metrics = score_predictions(attempts, targets, predictions)
+    run_finished_at = datetime.now(UTC)
+    run_metadata = {
+        "started_at": run_started_at.isoformat(),
+        "finished_at": run_finished_at.isoformat(),
+        "duration_seconds": round(time.monotonic() - run_started_monotonic, 6),
+        "python_version": platform.python_version(),
+        "radiant_version": RADIANT_VERSION,
+        "code_commit": os.environ.get("RADIANT_CODE_COMMIT") or os.environ.get("GITHUB_SHA"),
+        "prompt_template_version": PROMPT_TEMPLATE_VERSION,
+        "ollama_version": os.environ.get("OLLAMA_VERSION"),
+        "model_digest": os.environ.get("OLLAMA_MODEL_DIGEST"),
+    }
     result = {
         "experiment_id": "RADIANT-RC01",
+        "run_metadata": run_metadata,
         "model": model,
         "provider": "ollama",
         "base_url": base_url,

@@ -32,8 +32,9 @@ not yet produced model-evaluation results.
 - [ ] Define a versioned adapter contract for structured diagnosis outputs.
 - [ ] Implement a scripted fixture adapter for software tests only.
 - [ ] Add at least one real model adapter only after its capability audit.
-- [ ] Record provider/model identifier, revision where available, prompt
-  version, parameters, timestamp, software version, and raw response.
+- [x] Record provider/model identifier, optional revision metadata, prompt
+  version and per-prompt hash, parameters, UTC timestamps, elapsed time,
+  software version, optional code commit, and raw response.
 - [ ] Keep fixture outputs clearly separated from real model outputs.
 
 ## Milestone 4 — analysis and reporting
