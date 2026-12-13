@@ -20,6 +20,7 @@ A JSONL record contains:
   response episode;
 - `annotator_id` and `attempt_id`: preserve rater identity and link
   the rating to the learner-attempt record;
+- `rubric_version`: required version identifier for the anchors applied;
 - `diagnosis`: optional object containing all four diagnostic criteria;
 - `socratic`: optional object containing all five tutoring criteria;
 - `uncertainty_communication`: optional 0–4 rating;
@@ -39,6 +40,7 @@ incomplete criterion objects, and scores outside the 0–4 integer range.
   "evaluation_id": "eval-example-01",
   "annotator_id": "rater-01",
   "attempt_id": "attempt-example-01",
+  "rubric_version": "1.0",
   "diagnosis": {
     "label_correctness": 3,
     "evidence_support": 4,
