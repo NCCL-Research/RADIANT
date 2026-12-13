@@ -425,7 +425,7 @@ def run_ollama(
             stream.write(json.dumps(record, ensure_ascii=False) + "\n")
 
     metrics = score_predictions(attempts, targets, predictions)
-    run_finished_at = datetime.now(timezone.utc)
+    run_finished_at = datetime.now(UTC)
     run_metadata = {
         "started_at": run_started_at.isoformat(),
         "finished_at": run_finished_at.isoformat(),
