@@ -12,15 +12,15 @@ import math
 import os
 import platform
 import time
-from datetime import datetime, timezone
 import urllib.error
 import urllib.request
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from radiant import __version__ as RADIANT_VERSION
 from radiant.casebook_validation import validate_contrast_groups
 from radiant.datasets import load_attempts_jsonl
-from radiant import __version__ as RADIANT_VERSION
 from radiant.schema import Diagnosis, StudentAttempt
 
 PILOT_LABEL_DESCRIPTIONS = {
@@ -368,7 +368,7 @@ def run_ollama(
     """Run one deterministic Ollama request per attempt and preserve raw outputs."""
     destination = Path(output_dir)
     destination.mkdir(parents=True, exist_ok=True)
-    run_started_at = datetime.now(timezone.utc)
+    run_started_at = datetime.now(UTC)
     run_started_monotonic = time.monotonic()
     predictions: dict[str, dict[str, Any]] = {}
     raw_records: list[dict[str, Any]] = []
@@ -440,7 +440,6 @@ def run_ollama(
     result = {
         "experiment_id": "RADIANT-RC01",
         "run_metadata": run_metadata,
-        "experiment_id": "RADIANT-RC01",
         "model": model,
         "provider": "ollama",
         "base_url": base_url,
