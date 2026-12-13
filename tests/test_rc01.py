@@ -265,6 +265,19 @@ def test_mocked_ollama_transport_writes_complete_reproducible_artifacts(
         output_dir=tmp_path,
     )
     assert result["failures"] == []
+    metadata = result["run_metadata"]
+    assert metadata["started_at"].endswith("+00:00")
+    assert metadata["finished_at"].endswith("+00:00")
+    assert metadata["duration_seconds"] >= 0
+    assert metadata["python_version"]
+    assert metadata["radiant_version"] == "0.1.0"
+    assert metadata["prompt_template_version"] == "rc01-prompt-v1"
+    assert "code_commit" in metadata
+    assert "ollama_version" in metadata
+    assert "model_digest" in metadata
+    raw_records = [json.loads(line) for line in (tmp_path / "raw_outputs.jsonl").read_text().splitlines()]
+    assert all(len(record["prompt_sha256"]) == 64 for record in raw_records)
+    assert all(record["raw_response"]["model"] == "mock-test-model" for record in raw_records)
     assert result["metrics"]["observations_scored"] == 8
     assert result["metrics"]["strict_counterfactual_pair_success"] == 1.0
     assert result["metrics"]["strict_paraphrase_pair_success"] == 1.0
