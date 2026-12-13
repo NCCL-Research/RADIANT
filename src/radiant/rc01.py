@@ -114,7 +114,7 @@ Do not infer a misconception from the final answer alone. If the work does not e
 enough reasoning to classify it, abstain.
 
 Allowed diagnosis_label values:
-${Object.entries(PILOT_LABEL_DESCRIPTIONS).map(([label, description]) => `- ${label}: ${description}`).join("\\n")}
+${Object.entries(PILOT_LABEL_DESCRIPTIONS).map(([label, description]) => `- ${label}: ${description}`).join("\n")}
 
 Return exactly one JSON object with these keys:
 diagnosis_label (one allowed value or null),
