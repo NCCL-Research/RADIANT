@@ -109,7 +109,7 @@ def validate_rc01_dataset(
 
 def build_prompt(attempt: StudentAttempt) -> str:
     """Create a blind model prompt; reference targets and pair IDs are never included."""
-    allowed_labels = "\\n".join(
+    allowed_labels = "\n".join(
         f"- {label}: {description}"
         for label, description in sorted(PILOT_LABEL_DESCRIPTIONS.items())
     )
