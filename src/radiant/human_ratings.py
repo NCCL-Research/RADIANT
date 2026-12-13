@@ -100,11 +100,12 @@ class SocraticRatings:
 
 @dataclass(frozen=True, slots=True)
 class HumanRating:
-    """One rater's immutable first-pass rating of one evaluated output."""
+    """One annotator's immutable first-pass rating of one evaluated output."""
 
     evaluation_id: str
     annotator_id: str
     attempt_id: str
+    rubric_version: str
     diagnosis: DiagnosticRatings | None = None
     socratic: SocraticRatings | None = None
     uncertainty_communication: int | None = None
@@ -112,7 +113,7 @@ class HumanRating:
     notes: str = ""
 
     def __post_init__(self) -> None:
-        for name in ("evaluation_id", "annotator_id", "attempt_id"):
+        for name in ("evaluation_id", "annotator_id", "attempt_id", "rubric_version"):
             value = getattr(self, name)
             if not isinstance(value, str) or not value.strip():
                 raise ValueError(f"{name} must be a non-empty string")
@@ -154,6 +155,7 @@ def _rating_from_record(record: dict[str, Any]) -> HumanRating:
         "evaluation_id",
         "annotator_id",
         "attempt_id",
+        "rubric_version",
         "diagnosis",
         "socratic",
         "uncertainty_communication",
@@ -161,7 +163,7 @@ def _rating_from_record(record: dict[str, Any]) -> HumanRating:
         "notes",
     }
     unknown = set(record) - allowed
-    missing = {"evaluation_id", "annotator_id", "attempt_id"} - set(record)
+    missing = {"evaluation_id", "annotator_id", "attempt_id", "rubric_version"} - set(record)
     if unknown:
         raise ValueError("unknown field(s): " + ", ".join(sorted(unknown)))
     if missing:
@@ -183,6 +185,7 @@ def _rating_from_record(record: dict[str, Any]) -> HumanRating:
         evaluation_id=record["evaluation_id"],
         annotator_id=record["annotator_id"],
         attempt_id=record["attempt_id"],
+        rubric_version=record["rubric_version"],
         diagnosis=diagnosis,
         socratic=socratic,
         uncertainty_communication=record.get("uncertainty_communication"),
