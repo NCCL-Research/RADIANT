@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from radiant.rc01 import (
+    PILOT_LABELS,
     build_prompt,
     load_targets,
     parse_prediction,
@@ -46,6 +47,14 @@ def test_prompt_does_not_leak_case_specific_target_or_pair_metadata() -> None:
     assert "provisional_label" not in prompt
     assert "expected_abstention" not in prompt
     assert attempt.intermediate_work in prompt
+
+
+def test_prompt_labels_match_the_output_validator() -> None:
+    attempts, _ = validate_rc01_dataset(DATASET, TARGETS)
+    prompt = build_prompt(attempts[0])
+    for label in PILOT_LABELS:
+        assert f"- {label}:" in prompt
+    assert "fraction_equivalence_additive_rule" not in prompt
 
 
 def test_parse_prediction_accepts_valid_label_and_exact_evidence() -> None:
