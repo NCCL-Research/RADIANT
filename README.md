@@ -2,7 +2,7 @@
 
 **RADIANT — Reasoning Analysis and Diagnostic Investigation for Advanced Neural-informed Tutoring**
 
-A research software project investigating whether AI tutoring systems diagnose mathematical reasoning from students' intermediate work, rather than relying only on final answers.
+A research software project (by our ML division, Noggin Labs) investigating whether AI tutoring systems diagnose mathematical reasoning from students' intermediate work, rather than relying only on final answers.
 
 ## Research question
 
