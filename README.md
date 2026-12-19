@@ -8,6 +8,16 @@ A research software project (by our ML division, Noggin Labs) investigating whet
 
 When two learners give the same final answer using different reasoning, does an AI tutor diagnose them differently for the right reasons?
 
+## NCCL ecosystem
+
+RADIANT is related to two complementary NCCL projects:
+
+- [Noggimigo](https://github.com/NCCL-Research/noggimigo) is the Socratic tutoring runtime that may be evaluated by RADIANT.
+- [AlphaAlgebra](https://github.com/NCCL-Research/AlphaAlgebra) is a separate symbolic mathematics project that explores exact algebra solving and independently verified derivations. It may provide mathematical tasks or a verification capability in future tutoring experiments, but it is **not currently a RADIANT dependency or a source of reasoning-diagnosis labels**.
+- **Noggin** is the learner-facing adaptive learning experience.
+
+RADIANT must keep mathematical correctness, reasoning diagnosis, evidence use, and feedback quality as distinct evaluation dimensions. A correct symbolic result does not by itself demonstrate that a tutor understood the learner's reasoning. See [AlphaAlgebra's ecosystem integration plan](https://github.com/NCCL-Research/AlphaAlgebra/blob/main/docs/ECOSYSTEM_INTEGRATION.md).
+
 ## Research dimensions
 
 The software is being structured to support separate evaluation of:
